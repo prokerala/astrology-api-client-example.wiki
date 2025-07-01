@@ -1,3 +1,5 @@
+# Daily Horoscope API: Example
+
 To fetch Daily Horoscope Prediction 
 
 ### PHP
@@ -22,3 +24,35 @@ $data = $client->get('v2/horoscope/daily/advanced', [
 print_r($data);
 
 ```
+
+
+### Python
+
+Install dependencies with
+
+```
+pip install prokerala-api pytz
+```
+
+```python
+#!/usr/bin/env python
+
+from datetime import datetime
+from prokerala_api import ApiClient
+import json
+import pytz
+
+date = datetime.now()
+timezone = pytz.timezone('America/New_York')
+date = timezone.localize(date)
+
+client = ApiClient('YOUR_CLIENT_ID', 'YOUR_CLIENT_SECRET')
+
+result = client.get('v2/horoscope/daily/advanced', {
+    'datetime': date.isoformat(),
+    'sign': 'aries,taurus', # Use 'all' to return all signs
+    'type': 'love,career'
+})
+print(json.dumps(result, indent=4))
+
+
